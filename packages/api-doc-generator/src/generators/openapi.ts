@@ -1705,6 +1705,12 @@ export class OpenAPI implements DocGenerator {
       prop.setExample(helper.getExampleValue());
     }
 
+    // const
+    const constValue = helper.getConst?.();
+    if (typeof constValue !== 'undefined') {
+      prop.setConst(constValue);
+    }
+
     // enum
     const enumValues = helper.getEnum();
     if (enumValues.length) {
@@ -1753,6 +1759,12 @@ export class OpenAPI implements DocGenerator {
       if (xml) {
         prop.setXml(xml);
       }
+    }
+
+    // $schema
+    const schemaDialect = helper.getSchemaDialect?.();
+    if (typeof schemaDialect === 'string') {
+      prop.setSchemaDialect(schemaDialect);
     }
 
     return prop;
@@ -1849,6 +1861,12 @@ export class OpenAPI implements DocGenerator {
       prop.setExample(altHelper.getExampleValue());
     }
 
+    // const
+    const constValue = altHelper.getConst?.();
+    if (typeof constValue !== 'undefined') {
+      prop.setConst(constValue);
+    }
+
     // required
     if (altHelper.isRequired()) {
       if (parentProp?.isType('object') && name) {
@@ -1856,6 +1874,12 @@ export class OpenAPI implements DocGenerator {
       } else if (parentProp?.isType('array')) {
         parentProp.setMin(parentProp.getMin() || 1);
       }
+    }
+
+    // $schema
+    const schemaDialect = altHelper.getSchemaDialect?.();
+    if (typeof schemaDialect === 'string') {
+      prop.setSchemaDialect(schemaDialect);
     }
 
     // discriminator

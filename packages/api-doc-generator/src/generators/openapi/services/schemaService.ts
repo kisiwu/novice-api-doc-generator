@@ -25,6 +25,9 @@ export class SchemaCreator {
 
   #format?: string;
 
+  #constant?: unknown;
+  #schemaDialect?: string;
+
   constructor(schema: SchemaObject = {}, v?: OpenAPISupportedVersion) {
     if (v) {
       this.#openapi = v;
@@ -162,6 +165,11 @@ export class SchemaCreator {
     return this;
   }
 
+  setConst(value: unknown): SchemaCreator {
+    this.#constant = value;
+    return this;
+  }
+
   setMin(value: number | undefined): SchemaCreator {
     this.#min = value;
     return this;
@@ -189,6 +197,11 @@ export class SchemaCreator {
 
   setDeprecated(bool: boolean): SchemaCreator {
     this.#schema.deprecated = bool;
+    return this;
+  }
+
+  setSchemaDialect(value: string): SchemaCreator {
+    this.#schemaDialect = value;
     return this;
   }
 
@@ -240,6 +253,20 @@ export class SchemaCreator {
         (copy as SchemaObject3_0).example = this.#example;
       } else {
         (copy as SchemaObject3_1).examples = /*Array.isArray(this.#example) ? this.#example :*/ [this.#example];
+      }
+    }
+
+    // const
+    if (typeof this.#constant !== 'undefined') {
+      if (this.#openapi === '3.1.1') {
+        (copy as SchemaObject3_1).const = this.#constant;
+      }
+    }
+
+    // $schema
+    if (typeof this.#schemaDialect !== 'undefined') {
+      if (this.#openapi === '3.1.1') {
+        (copy as SchemaObject3_1).$schema = this.#schemaDialect;
       }
     }
 

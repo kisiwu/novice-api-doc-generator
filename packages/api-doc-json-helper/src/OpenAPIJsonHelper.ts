@@ -142,4 +142,12 @@ export class OpenAPIJsonHelper extends BaseJsonHelper implements OpenAPIHelperIn
     }
     return r;
   }
+  getConst(): unknown | undefined {
+    const schema = this._schema;
+    return 'const' in schema ? schema.const : undefined;
+  }
+  getSchemaDialect(): string | undefined {
+    const schema = this._schema;
+    return '$schema' in schema && typeof schema.$schema === 'string' ? schema.$schema : undefined;
+  }
 }

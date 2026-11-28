@@ -101,6 +101,7 @@ export interface SchemaObject3_1 extends CommonPropsSchemaObject<SchemaObject3_1
   examples?: unknown[];
   contentEncoding?: string;
   contentMediaType?: string;
+  const?: unknown;
   $schema?: string;
 }
 
