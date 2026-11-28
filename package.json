@@ -1,7 +1,7 @@
 {
   "name": "novice-api-doc-generator",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Monorepo for API documentation generator for @novice1",
   "homepage": "https://github.com/kisiwu/novice-api-doc-generator",
   "repository": {

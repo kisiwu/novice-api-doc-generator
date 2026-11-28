@@ -1,5 +1,11 @@
 # novice-api-doc-generator
 
+## 3.0.1
+
+### Patch Changes
+
+- add support for json schema const and dialect
+
 ## 3.0.0
 
 ### Major Changes

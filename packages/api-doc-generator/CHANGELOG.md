@@ -1,5 +1,11 @@
 # @novice1/api-doc-generator
 
+## 2.0.4
+
+### Patch Changes
+
+- add support for json schema const and dialect
+
 ## 2.0.3
 
 ### Patch Changes

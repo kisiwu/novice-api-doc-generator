@@ -1,5 +1,11 @@
 # @novice1/api-doc-definitions
 
+## 1.0.1
+
+### Patch Changes
+
+- add support for json schema const and dialect
+
 ## 1.0.0
 
 ### Patch Changes
