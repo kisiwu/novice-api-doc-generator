@@ -1,5 +1,11 @@
 # @novice1/api-doc-definitions
 
+## 1.0.2
+
+### Patch Changes
+
+- new api-doc-delegating-helper
+
 ## 1.0.1
 
 ### Patch Changes

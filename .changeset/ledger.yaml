@@ -6,6 +6,14 @@
   dir: packages/api-doc-definitions
   intents:
     - clean-boats-cough
+"@novice1/api-doc-definitions@1.0.2":
+  dir: packages/api-doc-definitions
+  intents:
+    - shiny-jobs-tease
+"@novice1/api-doc-delegating-helper@1.0.0":
+  dir: packages/api-doc-delegating-helper
+  intents:
+    - shiny-jobs-tease
 "@novice1/api-doc-generator@2.0.0":
   dir: packages/api-doc-generator
   intents:
