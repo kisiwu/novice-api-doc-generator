@@ -30,7 +30,7 @@ export interface OpenAPIHelperInterface extends BaseHelperInterface {
   getExamples?(): Record<string, ExampleObject | ReferenceObject> | undefined;
   hasEncoding?(): boolean;
   getEncoding?(): Record<string, EncodingObject> | undefined;
-  getAnyOf?(): SchemaObject[];
+  getAnyOf?(): SchemaObject[] | undefined;
   getConst?(): unknown | undefined;
   getSchemaDialect?(): string | undefined;
 }

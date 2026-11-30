@@ -1,0 +1,44 @@
+{
+  "name": "@novice1/api-doc-delegating-helper",
+  "version": "1.0.0",
+  "description": "",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "require": "./lib/index.js",
+      "default": "./lib/index.js"
+    }
+  },
+  "scripts": {
+    "build": "pnpm exec tsc",
+    "format": "cross-env NODE_OPTIONS=--experimental-strip-types prettier --write ./src",
+    "format:check": "cross-env NODE_OPTIONS=--experimental-strip-types prettier --check ./src",
+    "lint": "eslint . && pnpm exec tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kisiwu/novice-api-doc-generator.git"
+  },
+  "author": "demingongo",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/kisiwu/novice-api-doc-generator/issues"
+  },
+  "homepage": "https://github.com/kisiwu/novice-api-doc-generator/tree/main/packages/api-doc-delegating-helper#readme",
+  "keywords": [
+    "openapi",
+    "postman",
+    "swagger",
+    "api-doc-generator",
+    "novice1",
+    "delegating"
+  ],
+  "devDependencies": {
+    "@novice1/api-doc-definitions": "workspace:^"
+  },
+  "peerDependencies": {
+    "@novice1/api-doc-definitions": "workspace:^"
+  }
+}

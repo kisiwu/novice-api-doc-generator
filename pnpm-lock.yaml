@@ -318,6 +318,12 @@ importers:
 
   packages/api-doc-definitions: {}
 
+  packages/api-doc-delegating-helper:
+    devDependencies:
+      '@novice1/api-doc-definitions':
+        specifier: workspace:^
+        version: link:../api-doc-definitions
+
   packages/api-doc-generator:
     dependencies:
       '@novice1/api-doc-definitions':
