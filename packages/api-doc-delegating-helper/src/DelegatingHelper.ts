@@ -6,14 +6,17 @@ export abstract class DelegatingHelper<T extends OpenAPIHelperInterface | Postma
   constructor(args: { isRoot?: boolean; value: unknown }) {
     const { helpers, fallbackHelper } = this.resolveHelpers();
 
-    this.helper = new fallbackHelper({ ...args });
+    let tmp: T | undefined;
+
     for (const HelperClass of helpers) {
       const candidate = new HelperClass({ ...args });
       if (candidate.isValid()) {
-        this.helper = candidate;
+        tmp = candidate;
         break;
       }
     }
+
+    this.helper = tmp ?? new fallbackHelper({ ...args });
   }
 
   /**
