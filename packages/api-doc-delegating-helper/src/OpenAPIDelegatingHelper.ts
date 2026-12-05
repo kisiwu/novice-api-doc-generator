@@ -23,6 +23,12 @@ export abstract class OpenAPIDelegatingHelper
   getAlternatives(): OpenAPIHelperInterface[] {
     return this.helper.getAlternatives();
   }
+  isExclusiveMin?(): boolean {
+    return this.helper.isExclusiveMin?.() || false;
+  }
+  isExclusiveMax?(): boolean {
+    return this.helper.isExclusiveMax?.() || false;
+  }
   hasStyle?(): boolean {
     return this.helper.hasStyle?.() || false;
   }

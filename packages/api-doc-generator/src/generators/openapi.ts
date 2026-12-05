@@ -1735,9 +1735,15 @@ export class OpenAPI implements DocGenerator {
     // min, max, ...
     if (helper.hasMin()) {
       prop.setMin(helper.getMin());
+      if (helper.isExclusiveMin?.()) {
+        prop.setExclusiveMin(true);
+      }
     }
     if (helper.hasMax()) {
       prop.setMax(helper.getMax());
+      if (helper.isExclusiveMax?.()) {
+        prop.setExclusiveMax(true);
+      }
     }
 
     if (prop.isType('array')) {
@@ -1872,7 +1878,7 @@ export class OpenAPI implements DocGenerator {
       if (parentProp?.isType('object') && name) {
         parentProp.addRequired(name);
       } else if (parentProp?.isType('array')) {
-        parentProp.setMin(parentProp.getMin() || 1);
+        parentProp.setMin(typeof parentProp.getMin() !== 'undefined' ? parentProp.getMin() : 1);
       }
     }
 

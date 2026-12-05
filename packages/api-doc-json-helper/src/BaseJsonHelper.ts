@@ -132,7 +132,8 @@ export abstract class BaseJsonHelper implements BaseHelperInterface {
       'minProperties' in this._schema ||
       'minItems' in this._schema ||
       'minimum' in this._schema ||
-      'minLength' in this._schema
+      'minLength' in this._schema ||
+      'exclusiveMinimum' in this._schema
     );
   }
   hasMax(): boolean {
@@ -140,7 +141,8 @@ export abstract class BaseJsonHelper implements BaseHelperInterface {
       'maxProperties' in this._schema ||
       'maxItems' in this._schema ||
       'maximum' in this._schema ||
-      'maxLength' in this._schema
+      'maxLength' in this._schema ||
+      'exclusiveMaximum' in this._schema
     );
   }
   getMin(): number | undefined {
@@ -156,6 +158,9 @@ export abstract class BaseJsonHelper implements BaseHelperInterface {
     if ('minLength' in this._schema && typeof this._schema.minLength === 'number') {
       return this._schema.minLength;
     }
+    if ('exclusiveMinimum' in this._schema && typeof this._schema.exclusiveMinimum === 'number') {
+      return this._schema.exclusiveMinimum;
+    }
     return;
   }
   getMax(): number | undefined {
@@ -170,6 +175,9 @@ export abstract class BaseJsonHelper implements BaseHelperInterface {
     }
     if ('maxLength' in this._schema && typeof this._schema.maxLength === 'number') {
       return this._schema.maxLength;
+    }
+    if ('exclusiveMaximum' in this._schema && typeof this._schema.exclusiveMaximum === 'number') {
+      return this._schema.exclusiveMaximum;
     }
     return;
   }

@@ -16,6 +16,8 @@ export interface OpenAPIHelperInterface extends BaseHelperInterface {
   getAlternatives(): OpenAPIHelperInterface[];
 
   // optionals
+  isExclusiveMin?(): boolean;
+  isExclusiveMax?(): boolean;
   hasStyle?(): boolean;
   getStyle?(): string | undefined;
   hasAdditionalProperties?(): boolean;

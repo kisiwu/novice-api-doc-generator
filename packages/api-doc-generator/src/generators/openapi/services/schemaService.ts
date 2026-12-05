@@ -78,6 +78,14 @@ export class SchemaCreator {
     return this.#max;
   }
 
+  isExclusiveMin(): boolean {
+    return !!this.#schema.exclusiveMinimum;
+  }
+
+  isExclusiveMax(): boolean {
+    return !!this.#schema.exclusiveMaximum;
+  }
+
   getRequired(): string[] | undefined {
     return this.#schema.required;
   }
@@ -177,6 +185,16 @@ export class SchemaCreator {
 
   setMax(value: number | undefined): SchemaCreator {
     this.#max = value;
+    return this;
+  }
+
+  setExclusiveMin(bool: boolean): SchemaCreator {
+    this.#schema.exclusiveMinimum = bool;
+    return this;
+  }
+
+  setExclusiveMax(bool: boolean): SchemaCreator {
+    this.#schema.exclusiveMaximum = bool;
     return this;
   }
 

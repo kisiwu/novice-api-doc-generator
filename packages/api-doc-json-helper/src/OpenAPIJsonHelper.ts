@@ -46,6 +46,23 @@ export class OpenAPIJsonHelper extends BaseJsonHelper implements OpenAPIHelperIn
     }
     return r;
   }
+
+  isExclusiveMin(): boolean {
+    const schema = this._schema;
+    return !!(
+      'exclusiveMinimum' in schema &&
+      (schema.exclusiveMinimum === true || typeof schema.exclusiveMinimum === 'number')
+    );
+  }
+
+  isExclusiveMax(): boolean {
+    const schema = this._schema;
+    return !!(
+      'exclusiveMaximum' in schema &&
+      (schema.exclusiveMaximum === true || typeof schema.exclusiveMaximum === 'number')
+    );
+  }
+
   hasStyle(): boolean {
     return typeof this.getMeta('style') === 'string';
   }
