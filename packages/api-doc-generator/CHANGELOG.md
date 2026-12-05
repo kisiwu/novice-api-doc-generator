@@ -1,5 +1,11 @@
 # @novice1/api-doc-generator
 
+## 2.0.5
+
+### Patch Changes
+
+- Add isExclusiveMin and isExclusiveMax
+
 ## 2.0.4
 
 ### Patch Changes
